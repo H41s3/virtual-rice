@@ -40,6 +40,10 @@ node --test tests/web.test.mjs
 | `TALK:1` / `TALK:0` | start / stop the talking animation |
 | `EVT:close` | sent back when you poke him |
 
+## Voice
+
+Tick **Speak out loud** and he talks. Every line is recorded ahead of time, so the page needs no speech service. The voice is *Michael* from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), pitched up with a robot wobble. After editing a line in `brain.js`, run `python3 record_voice.py`; a test fails if you forget.
+
 ## Limits
 
 His replies are scripted, so he matches keywords and doesn't understand you. Some comebacks will miss. He'll blame you for it.

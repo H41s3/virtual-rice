@@ -126,9 +126,8 @@ test("failures leave him sad or silent, never stuck talking", async () => {
 });
 
 const voice = new URL("../web/voice/", import.meta.url);
-const skip = !existsSync(new URL("clips.json", voice)) && "recordings are not in the repo";
-test("every line has a recording, and no recording is stale", { skip }, () => {
+test("every line has a recording, and no recording is stale", () => {
   const clips = JSON.parse(readFileSync(new URL("clips.json", voice)));
-  assert.deepEqual(Object.keys(clips), allReplies().map(([say]) => say));
+  assert.deepEqual(Object.keys(clips), allReplies().map(([say]) => say), "run: python3 record_voice.py");
   for (const file of Object.values(clips)) assert.ok(existsSync(new URL(file, voice)), file);
 });
