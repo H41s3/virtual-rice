@@ -1,0 +1,4 @@
+.DS_Store
+
+# voice recordings stay local
+web/voice/

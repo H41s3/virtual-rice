@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Rice: a desk robot with a big attitude</title>
+  <meta name="description" content="Talk to Rice, a tiny desk robot, in your browser. Same face and same protocol as the ESP32 version.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2305080b'/><path d='M6 9h8v14H6zM18 9h8v14h-8z' fill='%23bef0ff'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section class="stage">
+      <h1>Rice</h1>
+      <p class="intro">A tiny desk robot with a big attitude. Say anything you like. He'll have opinions.</p>
+
+      <button id="poke" class="robot" type="button" aria-label="Poke Rice">
+        <canvas id="screen" width="128" height="64" role="img" aria-label="Rice's face, looking neutral"></canvas>
+      </button>
+
+      <div class="talk">
+        <p id="you" class="you"></p>
+        <p id="speech" class="speech" aria-live="polite">What do YOU want?</p>
+      </div>
+
+      <form id="chat">
+        <label class="hidden" for="text">Message to Rice</label>
+        <input id="text" maxlength="200" autocomplete="off" placeholder="Say something to Rice" data-lock>
+        <button type="submit" data-lock>Send</button>
+      </form>
+      <div id="suggestions" class="chips" role="group" aria-label="Things to ask"></div>
+      <label id="voice-option" class="voice" hidden><input id="voice" type="checkbox"> Speak out loud</label>
+    </section>
+
+    <aside>
+      <h2>Serial monitor</h2>
+      <p>The real Rice is an ESP32 on a USB cable. This page drives his face with the same messages.</p>
+      <ol id="serial" tabindex="0" aria-label="Messages to and from the face"></ol>
+      <h2>Work the face yourself</h2>
+      <div id="emotions" class="chips" role="group" aria-label="Expressions"></div>
+      <p class="note">Replies here are scripted. On the desk, Rice listens, thinks up his own answers and remembers you.</p>
+    </aside>
+  </main>
+</body>
+</html>
