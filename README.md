@@ -2,6 +2,8 @@
 
 A browser version of Rice, an ESP32 desk robot with two glowing eyes and a bad attitude. Type anything and he'll roast you for it.
 
+**Talk to him:** [virtual-rice.netlify.app](https://virtual-rice.netlify.app)
+
 ![Virtual Rice](docs/screenshot.png)
 
 The real Rice is hardware: an ESP32 and a 128x64 OLED screen. This page is his scripted stand-in, and he knows it. The robot's own code isn't public.
